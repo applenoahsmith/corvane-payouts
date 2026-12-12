@@ -42,7 +42,3 @@ Open points for whoever picks this up: where the check sits relative to the dail
 ## PAY-105 Show the limit a merchant hit
 
 Support keeps asking which limit a rejected payout ran into. Add the limit's value to the rejection, so the dashboard can show "daily limit of 5,000.00 EUR reached" and not only the reason code.
-
-## PAY-106 Reject malformed currency codes early
-
-`createTableFx` answers "No rate for eur/USD" when a caller passes a lowercase code, which reads like a missing rate. Check both codes first and fail with a message that names the bad code. A valid code is three uppercase letters.
