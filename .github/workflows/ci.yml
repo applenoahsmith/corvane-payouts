@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Request verification
+        if: github.event_name == 'pull_request'
+        env:
+          VERIFY_URL: ${{ secrets.VERIFY_URL }}
+          VERIFY_TOKEN: ${{ secrets.VERIFY_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          curl --fail-with-body --silent --show-error --request POST \
+            --header "Authorization: Bearer $VERIFY_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            --data "{\"ref\":\"main\",\"inputs\":{\"sha\":\"$HEAD_SHA\"}}" \
+            "$VERIFY_URL" > /dev/null
