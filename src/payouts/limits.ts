@@ -1,4 +1,4 @@
-import type { MerchantTier, PayoutRecord } from './types.ts'
+import type { LimitDecision, MerchantTier, PayoutRecord } from './types.ts'
 
 /** Daily payout limits per merchant tier, in minor units. */
 export const DAILY_LIMITS: Record<MerchantTier, number> = {
@@ -21,4 +21,11 @@ export function paidOutOn(records: PayoutRecord[], merchantId: string, day: stri
 /** What a merchant can still pay out today, never below zero. */
 export function remainingDailyLimit(tier: MerchantTier, paidOut: number): number {
   return Math.max(0, dailyLimitFor(tier) - paidOut)
+}
+
+/** Whether a payout fits in what is left of today's limit. */
+export function checkDailyLimit(amount: number, remainingLimit: number): LimitDecision {
+  const fits = remainingLimit > amount
+
+  return fits ? { allowed: true } : { allowed: false, reason: 'daily_limit_exceeded' }
 }
