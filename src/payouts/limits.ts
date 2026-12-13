@@ -25,7 +25,7 @@ export function remainingDailyLimit(tier: MerchantTier, paidOut: number): number
 
 /** Whether a payout fits in what is left of today's limit. */
 export function checkDailyLimit(amount: number, remainingLimit: number): LimitDecision {
-  if (amount >= remainingLimit) {
+  if (amount > remainingLimit) {
     return { allowed: false, reason: 'daily_limit_exceeded' }
   }
   return { allowed: true }
