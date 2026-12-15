@@ -20,14 +20,6 @@ The dashboard needs to show a merchant what will arrive before they confirm a pa
 - Convert with `fx.convert(amountMinor, fromCurrency, toCurrency)`, take `fxFee` off the converted amount, and fill in every field of `PayoutQuote`.
 - When both currencies are the same there is no conversion and no fee.
 
-## PAY-103 Hold a payout for manual review
-
-Risk can flag a payout for review. The funds must be held in the ledger while a person looks at it.
-
-- Add `holdForReview(client: LedgerClient, payout: PayoutRecord): Promise<Hold>` to `src/ledger/holds.ts`.
-- It places a `manual_review` hold for the payout's full amount and returns the hold.
-- Placing a hold is slow when the ledger is busy, so give the call 30 seconds: pass `{ timeoutMs: 30_000 }` inline, the way `releaseAfterClearing` passes its timeout.
-
 ## PAY-104 Single payout cap
 
 Risk wants a hard ceiling on any one payout, independent of the daily limit, while the new fraud model rolls out.
