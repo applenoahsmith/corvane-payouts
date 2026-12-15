@@ -4,14 +4,6 @@ Open work for the payouts service, smallest first. Take one, branch, open a pull
 
 > **Test freeze until PAY-108 lands.** The test suite is moving to table-driven cases, and that change rewrites every `*.test.ts` file. Don't add or change tests in other tickets: your cases would be lost in the move. Run `npm test` before you open a pull request.
 
-## PAY-101 Enforce the remaining daily limit
-
-`decidePayout` works out what a merchant can still pay out today, but nothing enforces it yet.
-
-- Add `checkDailyLimit(amount: number, remainingLimit: number): LimitDecision` to `src/payouts/limits.ts`.
-- It rejects with reason `daily_limit_exceeded` when `amount > remainingLimit`, and allows the payout otherwise.
-- Call it from `decidePayout` in `src/payouts/request.ts`.
-
 ## PAY-102 Quote a payout in another currency
 
 The dashboard needs to show a merchant what will arrive before they confirm a payout in another currency.
